@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>👤 Patient Record</title>
+  <style>
+    body { background:#0b0d17; color:#f0f0f0; font-family:Segoe UI, sans-serif; margin:0 }
+    .wrap { max-width:1000px; margin:30px auto; padding:0 16px }
+    h2 { text-align:center; color:#5ed2ff }
+    .meta { background:#1c2030; border-radius:12px; padding:14px; border:1px solid #2a3149; margin-bottom:16px }
+    .cases { display:grid; grid-template-columns: repeat(auto-fill,minmax(300px,1fr)); gap:14px }
+    .card { background:#1c2030; border-radius:12px; padding:12px; border:1px solid #2a3149 }
+    .card img { width:100%; border-radius:8px; border:1px solid #333 }
+    a.link { color:#5ed2ff; text-decoration:none }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <a class="link" href="{{ url_for('search_patient') }}">← Back to Search</a>
+      <h2>👤 Patient Record</h2>
+      <a class="link" href="{{ url_for('analyze') }}">+ New Analysis</a>
+    </div>
+
+    <div class="meta">
+      <p><b>Patient ID:</b> {{ patient.patient_id }}</p>
+      <p><b>Name:</b> {{ patient.name }}</p>
+      <p><b>Age/Gender:</b> {{ patient.age }} / {{ patient.gender }}</p>
+      <p><b>Address:</b> {{ patient.address }}</p>
+      <p><b>Contact:</b> {{ patient.contact }}</p>
+      <p><b>Registered:</b> {{ patient.created_at }}</p>
+    </div>
+
+    <h3 style="color:#5ed2ff;">📜 Cases</h3>
+    <div class="cases">
+      {% for case in cases %}
+        <div class="card">
+          <img src="{{ url_for('static', filename=case.gradcam_path) }}" alt="Grad-CAM">
+          <p><b>Case:</b> {{ case.case_code }}</p>
+          <p><b>File:</b> {{ case.filename }}</p>
+          <p><b>Result:</b> {{ case.result }}</p>
+          <p><b>Cancer:</b> {{ case.probs.cancer }}% | <b>Tabular:</b> {{ case.tabular_risk }}%</p>
+          <p><b>Time:</b> {{ case.timestamp }}</p>
+          <p><a class="link" href="{{ url_for('case_detail', case_id=case._id) }}">Open →</a></p>
+        </div>
+      {% else %}
+        <p style="grid-column:1/-1; color:#aaa;">No cases for this patient yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</body>
+</html>

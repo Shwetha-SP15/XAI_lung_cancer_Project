@@ -1,0 +1,14 @@
+# Generated data / outputs
+uploads/
+data/
+models/
+results/
+static/results/
+static/reports/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Notebook cache
+.ipynb_checkpoints/

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🧠 AI Lung Cancer Diagnostic Report</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: radial-gradient(circle at top, #071426, #0b0d17);
+      color: #e6edf3;
+      font-family: "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 25px auto;
+      background: rgba(28, 32, 48, 0.95);
+      padding: 40px;
+      border-radius: 18px;
+      box-shadow: 0 8px 30px rgba(0, 191, 255, 0.25);
+      backdrop-filter: blur(8px);
+    }
+
+    h1 {
+      color: #5ed2ff;
+      text-align: center;
+      margin-top: 25px;
+      font-size: 32px;
+      text-shadow: 0 0 10px #00eaff;
+    }
+
+    .case-header {
+      text-align: center;
+      margin-top: 6px;
+      color: #9ba3b0;
+      font-size: 15px;
+    }
+
+    .result {
+      font-size: 22px;
+      font-weight: bold;
+      text-align: center;
+      margin: 25px 0 20px;
+      color: {% if "Cancer" in result_text %}#ff758c{% else %}#64e291{% endif %};
+      text-shadow: 0 0 12px rgba(255, 118, 118, 0.3);
+    }
+
+    .section {
+      margin-top: 28px;
+      padding-top: 15px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .section h3 {
+      color: #5ed2ff;
+      font-weight: 600;
+      text-shadow: 0 0 10px #00b7ff;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
+
+    .info p {
+      font-size: 15px;
+      margin: 4px 0;
+      line-height: 1.5;
+    }
+
+    .patient-card {
+      background: rgba(255, 255, 255, 0.05);
+      border-left: 4px solid #00eaff;
+      padding: 18px 20px;
+      border-radius: 12px;
+      box-shadow: inset 0 0 12px rgba(0, 200, 255, 0.1);
+      margin-bottom: 10px;
+    }
+
+    .insight {
+      background: #101421;
+      border-left: 5px solid #5ed2ff;
+      padding: 15px 18px;
+      margin-top: 10px;
+      border-radius: 10px;
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      border-radius: 12px;
+      margin: 14px auto;
+      border: 2px solid rgba(255,255,255,0.1);
+    }
+
+    .btn-container {
+      text-align: center;
+      margin-top: 35px;
+    }
+
+    .btn-custom {
+      border: none;
+      padding: 11px 18px;
+      border-radius: 10px;
+      color: #fff;
+      margin: 6px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.3s ease;
+      display: inline-block;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+
+    .btn-another { background: linear-gradient(90deg, #00eaff, #0077ff); }
+    .btn-history { background: linear-gradient(90deg, #10b981, #059669); }
+    .btn-home { background: linear-gradient(90deg, #3b82f6, #2563eb); }
+    .btn-pdf { background: linear-gradient(90deg, #ff8a00, #ff5e00); }
+
+    .btn-custom:hover {
+      opacity: 0.9;
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      color: #aaa;
+      font-size: 13px;
+      margin-top: 45px;
+      margin-bottom: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🧠 AI Lung Cancer Diagnostic Report</h1>
+  <p class="case-header">Explainable AI Multi-Modal System | Case Generated on {{ timestamp or current_date }}</p>
+
+  <div class="container">
+    <div class="result">{{ result_text }}</div>
+
+    <!-- 🩺 Patient Info -->
+    <div class="section">
+      <h3>🩺 Patient Information</h3>
+      <div class="patient-card">
+        <p><b>Patient Name:</b> {{ patient_name or "N/A" }}</p>
+        <p><b>Patient ID:</b> {{ patient_id or "N/A" }}</p>
+        <p><b>Age:</b> 
+          {% if patient_age and patient_age != "N/A" %}
+            {{ patient_age }} years
+          {% else %}
+            N/A
+          {% endif %}
+        </p>
+        <p><b>Gender:</b> {{ patient_gender or "N/A" }}</p>
+        <p><b>Address:</b> {{ patient_address or "N/A" }}</p>
+      </div>
+    </div>
+
+    <!-- 📊 Summary -->
+    <div class="section">
+      <h3>📊 Prediction Summary</h3>
+      <div class="info">
+        <p><b>🧬 Cancer Probability (Image Model):</b> {{ cancer_prob }}%</p>
+        <p><b>⚖️ Normal Probability:</b> {{ normal_prob }}%</p>
+        <p><b>📈 Tabular Risk (Clinical + Genomic):</b> {{ tabular_risk }}%</p>
+        <p><b>🫁 Lung Region Detected:</b> {{ lung_region }}</p>
+      </div>
+    </div>
+
+    <!-- 💡 AI Insight -->
+    <div class="section">
+      <h3>💡 AI Insight</h3>
+      <div class="insight">{{ insight|safe }}</div>
+    </div>
+
+    <!-- 🔥 Grad-CAM -->
+    <div class="section">
+      <h3>🔥 Grad-CAM Heatmap Visualization</h3>
+      <img src="{{ url_for('static', filename=gradcam_path) }}" alt="Grad-CAM Heatmap">
+    </div>
+
+    <!-- 🧩 Tabular Contributions -->
+    <div class="section">
+      <h3>🧩 Tabular Feature Contributions</h3>
+      <img src="{{ url_for('static', filename=contrib_path) }}" alt="Tabular Feature Chart">
+    </div>
+
+    <!-- 🧭 Navigation -->
+    <div class="btn-container">
+      <a href="{{ url_for('index') }}" class="btn-custom btn-home">🏠 Home</a>
+      <a href="{{ url_for('history') }}" class="btn-custom btn-history">📜 View History</a>
+      <a href="{{ url_for('analyze') }}" class="btn-custom btn-another">🧬 Analyze Another Case</a>
+      <a href="{{ url_for('download_pdf', case_id=case_id) }}" class="btn-custom btn-pdf">📄 Download PDF Report</a>
+    </div>
+  </div>
+
+  <footer>
+    🧬 Explainable AI Lung Cancer Diagnostic System — Research Prototype © 2025
+  </footer>
+
+</body>
+</html>
